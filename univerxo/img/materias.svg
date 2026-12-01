@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="Libros y órbita">
+  <ellipse cx="100" cy="80" rx="92" ry="34" fill="none" stroke="#C8D2DA" stroke-width="3" transform="rotate(-18 100 80)"/>
+  <circle cx="176" cy="52" r="8" fill="#FFE497"/>
+  <rect x="48" y="104" width="104" height="20" rx="4" fill="#480A59"/>
+  <rect x="58" y="82" width="86" height="20" rx="4" fill="#4458C9"/>
+  <rect x="42" y="60" width="96" height="20" rx="4" fill="#FFE497"/>
+  <rect x="52" y="110" width="40" height="4" rx="2" fill="#FFFFFF" opacity=".6"/>
+  <rect x="66" y="88" width="30" height="4" rx="2" fill="#FFFFFF" opacity=".6"/>
+  <rect x="52" y="66" width="34" height="4" rx="2" fill="#480A59" opacity=".5"/>
+</svg>

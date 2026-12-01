@@ -1,0 +1,115 @@
+/* Univerxo - estilos de las ventanas de materias (se apoya en las variables de style.css) */
+
+.banner-img { width: 150px; height: auto; flex-shrink: 0; }
+.perfil .banner-img { width: 110px; }
+
+/* Botones */
+.bt {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1.5px solid var(--morado);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.bt-pri { background: var(--morado); color: var(--blanco); }
+.bt-pri:hover { background: #350743; border-color: #350743; }
+.bt-sec { background: transparent; color: var(--morado); }
+.bt-sec:hover { background: var(--morado); color: var(--blanco); }
+.bt-peligro { background: var(--error); border-color: var(--error); color: #FFFFFF; }
+.bt-peligro:hover { background: #8C1D17; border-color: #8C1D17; }
+.bt-sm { padding: 6px 12px; font-size: 0.875rem; }
+.bt:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acciones form { display: flex; }
+.acciones-pie { margin: 22px 24px 24px; }
+.bloque .acciones-pie, main > .acciones-pie { margin-left: 0; margin-right: 0; }
+
+/* Formularios */
+.fila-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    padding: 18px 24px;
+}
+.campo-f { display: grid; gap: 6px; min-width: 180px; flex: 1; }
+.campo-f label { margin: 0; font-weight: 600; font-size: 0.9375rem; }
+.campo-f select,
+.campo-f textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--negro);
+    background: var(--blanco);
+}
+.campo-f textarea { resize: vertical; }
+.campo-f select:focus,
+.campo-f textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(14, 47, 115, 0.2);
+}
+.campo-f input.invalido,
+.campo-f select.invalido,
+.campo-f textarea.invalido { border-color: var(--error); }
+.msg-error { color: var(--error); font-size: 0.875rem; min-height: 1.1em; }
+
+.form-materia { padding: 22px 24px 4px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.campo-ancho { grid-column: 1 / -1; }
+.form-materia .aviso-error { margin-bottom: 18px; }
+
+/* Estado y semestre */
+.estado { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; }
+.estado-activa { background: #E3F4E8; color: #14532D; }
+.estado-archivada { background: #ECECEC; color: #3F3F3F; }
+.sem-chip {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: #0C0D0D;
+    font-weight: 700;
+}
+
+/* Vacío con imagen */
+.vacio-img { display: grid; justify-items: center; gap: 4px; padding: 24px; }
+.vacio-img .vacio { margin: 0; }
+
+/* Diálogo de confirmación */
+.dialogo-confirmar { max-width: 460px; width: calc(100% - 32px); }
+.dialogo-confirmar p { line-height: 1.5; margin: 14px 0 20px; }
+.dialogo-botones { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .banner-img { display: none; }
+}
+
+/* Modo oscuro */
+:root[data-theme="dark"] .bt { border-color: #FFFFFF; }
+:root[data-theme="dark"] .bt-pri { background: #FFFFFF; color: #000000; }
+:root[data-theme="dark"] .bt-pri:hover { background: #E5E5E5; }
+:root[data-theme="dark"] .bt-sec { color: #FFFFFF; }
+:root[data-theme="dark"] .bt-sec:hover { background: #FFFFFF; color: #000000; }
+:root[data-theme="dark"] .bt-peligro { background: #E0524A; border-color: #E0524A; color: #000000; }
+:root[data-theme="dark"] .campo-f select,
+:root[data-theme="dark"] .campo-f textarea { border-color: #777777; background: #000000; color: #FFFFFF; }
+:root[data-theme="dark"] .msg-error { color: #FF9C95; }
+:root[data-theme="dark"] .estado-activa { background: #14532D; color: #D7F5E0; }
+:root[data-theme="dark"] .estado-archivada { background: #333333; color: #E5E5E5; }
+:root[data-theme="dark"] .sem-chip { background: #FFFFFF; }
+:root[data-theme="dark"] .aviso-error,
+:root[data-theme="dark"] .aviso-exito { background: #1A1A1A; color: #FFFFFF; }

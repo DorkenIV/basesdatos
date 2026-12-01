@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- Documento HTML5; el idioma principal de la página es español. -->
+<html lang="es">
+<head>
+    <!-- Metadatos, título de la pestaña, tipografías y hoja de estilos. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Univerxo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Encabezado con la marca, navegación principal y acceso al formulario. -->
+<header class="encabezado">
+    <div class="cont">
+        <a class="marca-barra" href="index.html">UNIVER<span class="x">X</span>O</a>
+
+        <!-- Los enlaces con # son marcadores pendientes de conectar a páginas o secciones. -->
+        <nav class="menu" aria-label="Principal">
+            <a href="#">Materias</a>
+            <a href="#">Profesores</a>
+            <a href="#">Asesorías</a>
+            <a href="licencias.html">Membresías</a>
+            <!-- Este botón abre el diálogo de integrantes definido más abajo. -->
+            <button type="button" data-abrir="integrantes">Integrantes</button>
+        </nav>
+
+        <details class="configuracion">
+            <summary>Configuración</summary>
+            <div class="configuracion-panel">
+                <label class="tema-control" for="tema-switch">
+                    <span>Modo oscuro</span>
+                    <input class="tema-switch-input" id="tema-switch" type="checkbox" role="switch" data-theme-switch>
+                    <span class="tema-switch-visual" aria-hidden="true"></span>
+                </label>
+                <!-- El selector usa las mismas opciones que dashboard.html y licencias.html. -->
+                <label class="tamano-letra-control" for="tamano-letra">
+                    Tamaño de letra
+                    <select id="tamano-letra" data-font-size>
+                        <option value="14">Pequeño</option>
+                        <option value="16">Normal</option>
+                        <option value="18">Grande</option>
+                        <option value="20">Muy grande</option>
+                        <option value="22">Extra grande</option>
+                    </select>
+                </label>
+            </div>
+        </details>
+
+        <a class="btn btn-lleno" href="#login-form">Iniciar sesión</a>
+    </div>
+</header>
+
+<!-- Contenido principal: presentación de Univerxo y sus objetivos. -->
+<main class="pagina">
+
+    <!-- Panel de presentación: logotipo animado, mensaje principal y beneficios. -->
+    <section class="marca" aria-label="Presentación de Univerxo">
+        <!-- El CSS anima las letras y las órbitas para formar el logotipo. -->
+        <div class="insignia" role="img" aria-label="Logo de Univerxo">
+            <span class="nombre"><span class="l">U</span><span class="l">N</span><span class="l">I</span><span class="l">V</span><span class="l">E</span><span class="l">R</span><span class="l x">X</span><span class="l">O</span></span>
+            <span class="orbita o1"><span class="punto"></span></span>
+            <span class="orbita o2"><span class="punto"></span></span>
+            <span class="orbita o3"><span class="punto"></span></span>
+        </div>
+
+        <!-- Título y descripción de la plataforma. -->
+        <div class="texto">
+            <h1><span class="pal">Tus</span> <span class="pal">primeros</span> <span class="pal">semestres,</span> <span class="pal">con</span> <span class="pal">rumbo.</span></h1>
+            <p class="lema">
+                Encuentra información de materias y profesores de
+                Ingeniería Informática y conecta con estudiantes que
+                ya pasaron por lo mismo que tú.
+            </p>
+        </div>
+
+        <!-- Lista de beneficios que ofrece la plataforma a sus estudiantes. -->
+        <ul class="beneficios">
+            <li>Consulta qué esperar de cada materia y de cada profesor.</li>
+            <li>Pregunta, responde y comparte lo que has aprendido.</li>
+            <li>Avanza acompañado y con la información que necesitas.</li>
+        </ul>
+    </section>
+
+    <!-- Acceso real: validar.php comprueba el correo y la contraseña en la base de datos. -->
+    <section class="acceso" aria-label="Acceso a Univerxo">
+        <form class="formulario amplio" id="login-form" action="validar.php" method="POST">
+            <h2>Iniciar sesión</h2>
+            <p class="ayuda">Ingresa tu correo y contraseña para continuar.</p>
+
+            <div class="aviso-exito" id="aviso-exito" role="status">Cuenta creada. Ya puedes iniciar sesión.</div>
+            <div class="aviso-error" id="aviso-error" role="alert"></div>
+
+            <label for="correo">Correo</label>
+            <div class="campo">
+                <input id="correo" name="correo" type="email" autocomplete="email"
+                       maxlength="120" placeholder="Escribe tu correo" required>
+            </div>
+
+            <label for="clave">Contraseña</label>
+            <div class="campo">
+                <input id="clave" name="clave" type="password" autocomplete="current-password"
+                       placeholder="Escribe tu contraseña" required>
+                <button type="button" class="ver-clave" id="ver-clave"
+                        aria-controls="clave" aria-pressed="false">Mostrar</button>
+            </div>
+
+            <button type="submit" class="boton-ingresar" id="login-button">Ingresar</button>
+            <p class="registro">¿Eres nuevo en Univerxo? <a href="registro.php">Crea tu cuenta</a></p>
+        </form>
+    </section>
+
+</main>
+
+<!-- Pie de página: descripción, navegación, contactos y créditos. -->
+<footer class="pie-sitio">
+    <div class="cont">
+        <div class="pie-grid">
+            <!-- Marca y resumen del propósito de la plataforma. -->
+            <div>
+                <div class="pie-marca">UNIVER<span class="x">X</span>O</div>
+                <p class="pie-texto">Plataforma para estudiantes de primeros semestres de Ingeniería Informática: información de materias y profesores, y una comunidad de apoyo.</p>
+            </div>
+
+            <!-- Enlaces de navegación de la plataforma. -->
+            <nav aria-label="Plataforma">
+                <h3>Plataforma</h3>
+                <ul>
+                    <li><a href="#">Materias</a></li>
+                    <li><a href="#">Profesores</a></li>
+                    <li><a href="#">Asesorías</a></li>
+                    <li><a href="licencias.html">Membresías</a></li>
+                    <li><button type="button" class="enlace-pie" data-abrir="integrantes">Integrantes</button></li>
+                </ul>
+            </nav>
+
+            <!-- Enlace al formulario de acceso. -->
+            <nav aria-label="Acceso">
+                <h3>Acceso</h3>
+                <ul>
+                    <li><a href="#login-form">Iniciar sesión</a></li>
+                </ul>
+            </nav>
+
+            <!-- Direcciones de correo; mailto abre el programa de correo predeterminado. -->
+            <div class="pie-contacto">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>
+                        <strong>Univerxo</strong>
+                        <a href="mailto:univerxo.plataforma@gmail.com">univerxo.plataforma@gmail.com</a>
+                    </li>
+                    <li>
+                        <strong>Alejandro Bello</strong>
+                        <a href="mailto:alejandro_bello82252@elpoli.edu.co">alejandro_bello82252@elpoli.edu.co</a>
+                    </li>
+                    <li>
+                        <strong>Julian Davidad Salazar</strong>
+                        <a href="mailto:julian.salazar.univerxo@gmail.com">julian.salazar.univerxo@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright, autores y datos institucionales del proyecto. -->
+        <div class="pie-base">
+            <span>Univerxo &copy; 2026 &middot; Desarrollado por Alejandro Bello y Julian Davidad Salazar</span>
+            <span>Proyecto de Ingeniería Informática &middot; [NOMBRE DE LA UNIVERSIDAD]</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Diálogo modal con los datos y fotos de los integrantes del equipo. -->
+<dialog id="integrantes" class="dialogo" aria-labelledby="titulo-integrantes">
+    <!-- Título accesible del diálogo y botón para cerrarlo. -->
+    <div class="dialogo-cabecera">
+        <h2 id="titulo-integrantes">Integrantes</h2>
+        <button type="button" class="dialogo-cerrar" data-cerrar>Cerrar</button>
+    </div>
+
+    <!-- Cada artículo contiene la foto, el rol y el correo de un integrante. -->
+    <div class="integrantes">
+        <article class="integrante">
+            <img src="image.png" alt="Foto de Alejandro Bello" width="150" height="150">
+            <h3>Alejandro Bello</h3>
+            <p class="rol">Desarrollador</p>
+            <a href="mailto:alejandro_bello82252@elpoli.edu.co">alejandro_bello82252@elpoli.edu.co</a>
+        </article>
+
+        <article class="integrante">
+            <img src="WhatsApp Image 2026-11-24 at 8.33.45 PM.jpeg" alt="Foto de Julian Davidad Salazar" width="150" height="150">
+            <h3>Julian Davidad Salazar</h3>
+            <p class="rol">ADMINISTRADOR</p>
+            <a href="mailto:julian.salazar.univerxo@gmail.com">julian.salazar.univerxo@gmail.com</a>
+        </article>
+    </div>
+</dialog>
+
+<script>
+    // Obtiene el diálogo que se abrirá desde los botones "Integrantes".
+    const dialogo = document.getElementById("integrantes");
+
+    // Conecta todos los botones de apertura, tanto el del encabezado como el del pie.
+    document.querySelectorAll("[data-abrir='integrantes']").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            dialogo.showModal();
+        });
+    });
+
+    // Cierra el diálogo cuando se pulsa el botón "Cerrar".
+    dialogo.querySelector("[data-cerrar]").addEventListener("click", function () {
+        dialogo.close();
+    });
+
+    // También cierra el diálogo cuando se hace clic fuera de sus límites.
+    dialogo.addEventListener("click", function (e) {
+        const r = dialogo.getBoundingClientRect();
+        const dentro = e.clientX >= r.left && e.clientX <= r.right &&
+                       e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!dentro) dialogo.close();
+    });
+</script>
+
+<script>
+    const formularioLogin = document.getElementById("login-form");
+    const avisoError = document.getElementById("aviso-error");
+    const botonLogin = document.getElementById("login-button");
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    const mensajesError = {
+        usuario: "El usuario no existe en la base de datos.",
+        clave: "La contraseña es incorrecta.",
+        inactivo: "Tu cuenta está inactiva. Contacta al administrador.",
+        campos: "Ingresa tu correo y contraseña.",
+        servidor: "Ocurrió un error al validar el inicio de sesión."
+    };
+
+    function mostrarErrorLogin(mensaje) {
+        avisoError.textContent = mensaje;
+        avisoError.classList.add("visible");
+    }
+
+    if (mensajesError[error]) {
+        mostrarErrorLogin(mensajesError[error]);
+        document.getElementById("correo").focus();
+    }
+    if (params.get("registro") === "1") {
+        document.getElementById("aviso-exito").classList.add("visible");
+        document.getElementById("correo").focus();
+    }
+    if (params.has("error") || params.has("registro")) {
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+
+    formularioLogin.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+        avisoError.classList.remove("visible");
+        botonLogin.disabled = true;
+
+        try {
+            let respuesta;
+            try {
+                respuesta = await fetch(formularioLogin.action, {
+                    method: "POST",
+                    body: new FormData(formularioLogin),
+                    headers: { "Accept": "application/json" }
+                });
+            } catch (error) {
+                mostrarErrorLogin("No se pudo conectar con el servidor. Verifica que XAMPP esté activo.");
+                return;
+            }
+
+            let resultado;
+            try {
+                resultado = await respuesta.json();
+            } catch (error) {
+                mostrarErrorLogin("El servidor respondió con un formato inesperado. Recarga la página e inténtalo de nuevo.");
+                return;
+            }
+
+            if (resultado.ok && resultado.redirect) {
+                window.location.assign(resultado.redirect);
+                return;
+            }
+
+            mostrarErrorLogin(mensajesError[resultado.error] ||
+                "No fue posible iniciar sesión. Inténtalo de nuevo.");
+        } finally {
+            botonLogin.disabled = false;
+        }
+    });
+</script>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

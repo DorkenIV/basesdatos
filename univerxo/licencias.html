@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licencias y membresías - Univerxo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="panel">
+    <header class="barra">
+        <a class="marca-barra" href="index.html">UNIVER<span class="x">X</span>O</a>
+        <details class="configuracion">
+            <summary>Configuración</summary>
+            <div class="configuracion-panel">
+                <label class="tema-control" for="tema-switch">
+                    <span>Modo oscuro</span>
+                    <input class="tema-switch-input" id="tema-switch" type="checkbox" role="switch" data-theme-switch>
+                    <span class="tema-switch-visual" aria-hidden="true"></span>
+                </label>
+                <!-- El selector usa las mismas opciones que index.html y dashboard.html. -->
+                <label class="tamano-letra-control" for="tamano-letra">
+                    Tamaño de letra
+                    <select id="tamano-letra" data-font-size>
+                        <option value="14">Pequeño</option>
+                        <option value="16">Normal</option>
+                        <option value="18">Grande</option>
+                        <option value="20">Muy grande</option>
+                        <option value="22">Extra grande</option>
+                    </select>
+                </label>
+            </div>
+        </details>
+        <a class="btn-salir" href="dashboard.html">Volver al menú</a>
+    </header>
+
+    <main class="contenido pagina-licencias">
+        <section class="banner">
+            <div>
+                <h1>Licencias y membresías</h1>
+                <p>Elige un plan y revisa el resumen antes de continuar.</p>
+            </div>
+        </section>
+
+        <div class="licencias-grid">
+            <fieldset class="licencias-panel planes-panel">
+                <legend>Elige tu membresía</legend>
+                <div class="planes-grid">
+                    <label class="plan-card">
+                        <input class="plan-option" type="radio" name="plan" value="sencilla" data-total="40000" checked>
+                        <span class="plan-copy">
+                            <strong>Sencilla</strong>
+                            <span class="plan-precio">$40.000 COP</span>
+                        </span>
+                    </label>
+                    <label class="plan-card">
+                        <input class="plan-option" type="radio" name="plan" value="medium" data-total="60000">
+                        <span class="plan-copy">
+                            <strong>Medium</strong>
+                            <span class="plan-precio">$60.000 COP</span>
+                        </span>
+                    </label>
+                    <label class="plan-card">
+                        <input class="plan-option" type="radio" name="plan" value="express" data-total="100000">
+                        <span class="plan-copy">
+                            <strong>Express</strong>
+                            <span class="plan-precio">$100.000 COP</span>
+                        </span>
+                    </label>
+                </div>
+
+                <dl class="resumen-precios" aria-live="polite">
+                    <div>
+                        <dt>Total</dt>
+                        <dd id="total-plan">$40.000 COP</dd>
+                    </div>
+                    <div>
+                        <dt>Valor por cuota</dt>
+                        <dd id="valor-cuota">$40.000 COP</dd>
+                    </div>
+                </dl>
+            </fieldset>
+
+            <section class="licencias-panel pago-panel" aria-labelledby="titulo-pago">
+                <h2 id="titulo-pago">Datos de pago</h2>
+                <p class="aviso-demo">Demostración: no se realizan cobros. No ingreses datos reales de tarjetas.</p>
+
+                <div id="payment-fields">
+                    <div class="formulario-pago">
+                        <div class="campo-pago campo-completo">
+                            <label for="nombre-completo">Nombre completo</label>
+                            <input id="nombre-completo" name="nombre" type="text" autocomplete="off" required>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="numero-cuotas">Número de cuotas (máximo 10)</label>
+                            <input id="numero-cuotas" name="cuotas" type="number" min="1" max="10" step="1" value="1" required>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="numero-tarjeta">Número de tarjeta</label>
+                            <input
+                                id="numero-tarjeta"
+                                name="numeroTarjeta"
+                                type="text"
+                                inputmode="numeric"
+                                maxlength="19"
+                                pattern="[0-9]{4}(-[0-9]{4}){3}"
+                                placeholder="1234-5678-9012-3456"
+                                title="Escribe 16 dígitos en grupos de cuatro separados por guiones."
+                                autocomplete="off"
+                                aria-describedby="ayuda-tarjeta"
+                                required
+                            >
+                            <small id="ayuda-tarjeta">Usa solo datos de prueba. El número se borra al mostrar el resumen.</small>
+                            <div class="franquicia-detectada" aria-live="polite">
+                                <svg class="franquicia-imagen" viewBox="0 0 180 58" role="img" aria-labelledby="titulo-franquicia">
+                                    <title id="titulo-franquicia">Franquicia de tarjeta no detectada</title>
+                                    <rect x="1" y="1" width="178" height="56" rx="8"></rect>
+                                    <text id="texto-franquicia" x="90" y="37" text-anchor="middle">TARJETA</text>
+                                </svg>
+                                <span id="nombre-franquicia">Franquicia no detectada</span>
+                            </div>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="codigo-seguridad">Código de seguridad</label>
+                            <input
+                                id="codigo-seguridad"
+                                name="codigoSeguridad"
+                                type="password"
+                                inputmode="numeric"
+                                maxlength="4"
+                                pattern="[0-9]{4}"
+                                autocomplete="off"
+                                title="Ingresa cuatro dígitos."
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="mes-expiracion">Mes de expiración</label>
+                            <select id="mes-expiracion" name="mesExpiracion" autocomplete="off" required>
+                                <option value="">Selecciona un mes</option>
+                                <option value="1">01</option>
+                                <option value="2">02</option>
+                                <option value="3">03</option>
+                                <option value="4">04</option>
+                                <option value="5">05</option>
+                                <option value="6">06</option>
+                                <option value="7">07</option>
+                                <option value="8">08</option>
+                                <option value="9">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="anio-expiracion">Año de expiración</label>
+                            <select id="anio-expiracion" name="anioExpiracion" autocomplete="off" required>
+                                <option value="">Selecciona un año</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                                <option value="2031">2031</option>
+                                <option value="2032">2032</option>
+                                <option value="2033">2033</option>
+                                <option value="2034">2034</option>
+                                <option value="2035">2035</option>
+                                <option value="2036">2036</option>
+                                <option value="2037">2037</option>
+                                <option value="2038">2038</option>
+                                <option value="2039">2039</option>
+                                <option value="2040">2040</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="direccion">Dirección</label>
+                            <input id="direccion" name="direccion" type="text" autocomplete="street-address" required>
+                        </div>
+
+                        <div class="campo-pago">
+                            <label for="ciudad">Ciudad</label>
+                            <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
+                        </div>
+                    </div>
+
+                    <button class="boton-pago" id="pagar-button" type="button">Pagar</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="resumen-compra" class="dialogo dialogo-compra" aria-labelledby="titulo-resumen">
+        <div class="dialogo-cabecera">
+            <h2 id="titulo-resumen">Resumen de compra</h2>
+            <button type="button" class="dialogo-cerrar" data-cerrar-resumen>Cerrar</button>
+        </div>
+        <dl class="datos-resumen">
+            <div><dt>Membresía</dt><dd id="resumen-plan"></dd></div>
+            <div><dt>Total</dt><dd id="resumen-total"></dd></div>
+            <div><dt>Número de cuotas</dt><dd id="resumen-cuotas"></dd></div>
+            <div><dt>Valor por cuota</dt><dd id="resumen-valor-cuota"></dd></div>
+            <div><dt>Nombre</dt><dd id="resumen-nombre"></dd></div>
+            <div><dt>Franquicia</dt><dd id="resumen-franquicia"></dd></div>
+            <div><dt>Tarjeta terminada en</dt><dd id="resumen-ultimos-digitos"></dd></div>
+        </dl>
+        <p class="aviso-demo">Esto es solo una demostración: no se realizó ningún cobro y no se guardaron los datos de la tarjeta.</p>
+    </dialog>
+
+    <script src="script.js" defer></script>
+    <script src="licencias.js" defer></script>
+</body>
+</html>
